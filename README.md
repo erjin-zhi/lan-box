@@ -18,11 +18,24 @@
 </p>
 
 <p align="center">
+  <a href="#快捷安装">快捷安装</a> ·
   <a href="#功能">功能</a> ·
   <a href="#界面预览">界面预览</a> ·
-  <a href="#下载与使用">下载与使用</a> ·
+  <a href="#使用与说明">使用与说明</a> ·
   <a href="https://github.com/erjin-zhi/lan-box/issues">反馈问题</a>
 </p>
+
+## 快捷安装
+
+推荐使用 [Homebrew](https://github.com/erjin-zhi/homebrew-tap) 一键安装（会自动解除首次打开的系统隔离拦截）：
+
+```bash
+brew tap erjin-zhi/tap
+brew trust erjin-zhi/tap # Homebrew 7+ 首次需要
+brew install --cask lan-box
+```
+
+也可以前往 [GitHub Releases](https://github.com/erjin-zhi/lan-box/releases/latest) 手动下载 `macOS-universal.zip`（支持 Apple Silicon 与 Intel，需 macOS 26+），解压后将 `LanBox.app` 拖入「应用程序」。
 
 <p align="center">
   <img src="docs/images/mac-main.png" width="980" alt="LanBox Mac 主窗口：左侧为共享地址、二维码和在线设备，右侧为共享文件列表">
@@ -57,9 +70,9 @@
 
 截图来自实际运行界面，使用演示文件；手机视图由浏览器模拟移动设备尺寸。
 
-## 下载与使用
+## 使用与说明
 
-1. 前往 **[Releases 下载最新版](https://github.com/erjin-zhi/lan-box/releases/latest)**，下载名称以 `macOS-universal.zip` 结尾的安装包，解压后将 `LanBox.app` 拖入「应用程序」。需要 **macOS 26 或更高版本**，安装包同时支持 Apple Silicon 和 Intel。
+1. 通过上方 [Homebrew 命令](#快捷安装)一键安装，或前往 **[Releases 下载最新版](https://github.com/erjin-zhi/lan-box/releases/latest)**，下载 `macOS-universal.zip` 解压后将 `LanBox.app` 拖入「应用程序」。需要 **macOS 26 或更高版本**，同时支持 Apple Silicon 和 Intel。
 2. 打开 LanBox，允许系统提示的局域网访问与传入连接，把需要共享的文件拖进窗口。
 3. 让另一台设备连接同一网络，扫描二维码或打开拷贝的链接。点击文件可预览或下载，点击「上传到 Mac」可把文件传回来。
 
