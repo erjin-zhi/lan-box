@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="Resources/web/logo.svg" width="100" height="100" alt="LanBox icon">
+  <img src="Resources/web/logo.svg" width="100" height="100" alt="蓝色文件带着无线信号落进橙色篮筐">
 </p>
 
-<h1 align="center">LanBox</h1>
+<h1 align="center">投篮 LanBox</h1>
 
-<p align="center"><strong>把文件放进来，同一网络的设备就能拿走。</strong></p>
+<p align="center"><strong>把文件投进局域网（LAN），手机扫码就能接住。</strong></p>
 
 <p align="center">
-  轻巧的 macOS 局域网文件共享工具。<br>
-  Mac 上拖入文件，手机、平板和电脑打开浏览器即可收发，无需账号或云端中转。
+  把文件拖进 Mac 菜单栏下的篮筐，同一网络的手机、平板和电脑就能用浏览器收发文件。<br>
+  无需注册账号，文件直接在设备之间传输。
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ brew install --cask lan-box
 
 | | 能做什么 |
 | --- | --- |
-| **拖入即共享** | 把文件拖近菜单栏图标，会弹出一个投放盒；放进盒子即可共享。也支持拖到主窗口、Dock 图标或点击选择文件。默认以替身共享，无需先复制一份。 |
+| **拖入即共享** | 把文件拖近菜单栏图标，移到弹出的篮筐上松手即可共享。也支持拖到主窗口、Dock 图标或点击选择文件。默认以替身共享，无需先复制一份。 |
 | **扫码就能连接** | 手机扫码，或在另一台电脑上打开共享链接。默认启用 6 位访问码，二维码和拷贝链接已包含访问码。 |
 | **双向传文件** | 访客可以下载 Mac 上的文件，也能把文件上传回来。电脑浏览器还支持拖入整个文件夹。 |
 | **粘贴也能分享** | 在 Mac 窗口或电脑网页中粘贴文件、截图或文字；文字自动保存为 TXT。 |
@@ -68,7 +68,7 @@ brew install --cask lan-box
   <img src="docs/images/browser-desktop.png" width="980" alt="电脑浏览器中的 LanBox 文件列表和设备连接状态">
 </details>
 
-截图来自实际运行界面，使用演示文件；手机视图由浏览器模拟移动设备尺寸。
+截图使用演示文件、地址和设备数据，手机视图由浏览器模拟。
 
 ## 使用与说明
 

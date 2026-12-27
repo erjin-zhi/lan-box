@@ -30,7 +30,7 @@ BUILD_SUCCEEDED=false
 trap 'if [[ "$BUILD_SUCCEEDED" != true ]]; then rm -rf "$BUILD_WORK"; fi' EXIT
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web" "$APP/Contents/Frameworks"
 cp "$BIN" "$APP/Contents/MacOS/LanBox"
-cp Resources/web/index.html Resources/web/logo.svg "$APP/Contents/Resources/web/"
+cp Resources/web/index.html Resources/web/logo.svg Resources/web/favicon.svg "$APP/Contents/Resources/web/"
 ditto --norsrc --noextattr --noqtn --noacl "$SPARKLE_SOURCE" "$APP/Contents/Frameworks/Sparkle.framework"
 cp "$SPARKLE_ROOT/LICENSE" "$APP/Contents/Resources/Sparkle-LICENSE.txt"
 python3 scripts/release-config.py plist "$APP" "$BUILD"

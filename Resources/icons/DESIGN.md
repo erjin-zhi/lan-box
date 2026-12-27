@@ -1,26 +1,24 @@
-# LanBox 图标设计 · 线条信号盒
+# 投篮 LanBox 图标
 
-工具类 App 的简约线条标志：一个开口的等轴测盒子，盒口升起局域网信号（一个点、两道弧）。
-盒子代表“放文件的地方”，信号代表“在局域网里共享”。
+把文件投进局域网（LAN）。浅色底上的蓝色折角文件带着白色无线信号，沿两道弧线落进橙色篮筐。橙色前沿遮住纸张下端，交叉的蓝色网线让篮筐在小尺寸下也能辨认。
 
-- App 图标：石墨色圆角方块（#3C3F45 → #1D1E22 的轻微纵向渐变，顶部 10% 白色描边作为边缘高光），白色线条盒身（#F5F5F7），信号用唯一的强调色浅青（#64D2FF）。盒口和右侧面有极淡的填充，增加一点体积感。
-- 菜单栏：22 × 22 pt 单色 template，1.35 pt 圆头线条，与 App 标志同一套坐标（64 单位网格 × 0.43）。面板收起时是盒子 + 信号点；面板展开时多一道信号弧。服务停止时的灰化和在线设备数量沿用原行为。
-- App 内标志（顶部的 LanBox 标志）、网页左上角标志和浏览器标签页图标都直接使用同一份矢量文件。
+## 图稿和使用位置
 
-## 文件
+- [主图](../web/logo.svg) 使用 128 × 128 网格，供 Dock、Mac 窗口、扫码面板和网页页头使用。
+- [小图](../web/favicon.svg) 使用 32 × 32 网格。16 和 32 px 的 macOS 图标、浏览器标签页使用这一版。它放大了折角和信号，保留一道轨迹，简化了篮网。
+- [菜单栏](../../Sources/LanBox/Support/BoxStatusIcon.swift) 使用 22 pt 单色模板。面板收起时文件为空心，打开共享面板或出现投放区时文件变成实心，左侧出现两条轨迹。系统负责适配菜单栏的深浅色。
+- [拖放面板](../../Sources/LanBox/Views/MenuBarDropView.swift) 以 SwiftUI 分层绘制。拖入时文件对准篮筐，松手时文件落入篮网。启用「减少动态效果」时立即切换状态。
 
-- `Resources/web/logo.svg`：唯一的矢量母版（64 × 64，含圆角方块）。改图标只改这一个文件。
-- `scripts/make-icon.swift`：从母版导出 macOS AppIcon.iconset（16–1024 px，四周留 9.8% 并加投影）和 180 px 网页 touch icon（满版方图，iOS 自己裁圆角）。构建脚本再打包 ICNS。
-- `Sources/LanBox/Server/WebAssets.swift`：App 内标志和 favicon 读同一个母版，按显示尺寸做光学调整。
-- `Sources/LanBox/Support/BoxStatusIcon.swift`：菜单栏图标的原生绘制；`menubar-closed.svg` / `menubar-open.svg` 是对应的可编辑矢量稿，`.png` / `@2x.png` 为 22 / 44 px 导出。
-- `AppIcon-preview.png`：1024 px 导出预览。
+## 导出与检查
 
-## 光学调整
+在项目根目录执行以下命令。
 
-线宽随显示尺寸变化（64 单位网格）：128 px 以上 2.9，≤128 px 3.2，≤64 px 3.6，≤32 px 4.6，≤16 px 5.8。
-16 px 去掉外圈信号弧和侧面明暗，只保留盒子、信号点和内圈弧。
-`make-icon.swift` 与 `WebAssets.logoSVG(forPixels:)` 使用同一套规则，改动时两处一起改。
+```sh
+swift scripts/make-icon.swift build/icon
+cp build/icon/AppIcon.png Resources/icons/AppIcon-preview.png
+./scripts/build-app.sh release universal
+```
 
-## 旧方案
+构建脚本将 16 至 1024 px 的图标编入 ICNS。macOS 图标四周留约 9.8% 的空间给系统布局和阴影，小尺寸向整像素对齐。180 px 的网页主屏图标去掉描边和圆角，保留不透明的浅色满版背景，由系统裁切。
 
-此前的“悬浮玻璃盒”位图方案（`AppIcon-source.png`）已不再参与构建。
+菜单栏的两份 SVG 对应 `BoxStatusIcon.svg(open:)`，PNG 预览是 22 和 44 px 的透明底导出。可用 [preview.html](preview.html) 检查两种状态及深浅色效果。历史文件 `AppIcon-source.png` 不参与构建。

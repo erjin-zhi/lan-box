@@ -1,32 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- LanBox 标志：线条开口盒 + 局域网信号。所有尺寸（App 图标、App 内标志、网页、favicon）都由这一个文件生成。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>投篮 LanBox</title>
+  <desc>带有无线信号的蓝色文件沿弧线落入橙色篮筐。</desc>
   <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3C3F45"/>
-      <stop offset="1" stop-color="#1D1E22"/>
+    <linearGradient id="tile" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#FFFFFF"/><stop offset=".46" stop-color="#F2FAFF"/><stop offset="1" stop-color="#D8EFFF"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#E6EEFA"/><stop offset=".46" stop-color="#D2E6FD"/><stop offset="1" stop-color="#AECDF0"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#185AB2" stop-opacity=".29"/><stop offset="1" stop-color="#1F63BE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="net" gradientUnits="userSpaceOnUse" x1="64" y1="84" x2="64" y2="112">
+      <stop stop-color="#2347BA"/><stop offset=".42" stop-color="#42A5FC"/><stop offset="1" stop-color="#2271E8"/>
+    </linearGradient>
+    <linearGradient id="trail" x1=".04" y1=".9" x2=".98" y2=".4">
+      <stop stop-color="#66D7FF" stop-opacity=".22"/><stop offset=".5" stop-color="#48BFFD"/><stop offset="1" stop-color="#3686F9"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".17" y1="0" x2=".62" y2="1">
+      <stop stop-color="#4DDFFF"/><stop offset=".4" stop-color="#239BFF"/><stop offset="1" stop-color="#1546DF"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".1" y1=".95" x2=".58" y2=".3">
+      <stop stop-color="#FBFEFF"/><stop offset="1" stop-color="#9DEAFF"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FF9540"/><stop offset=".38" stop-color="#FFB32D"/><stop offset=".7" stop-color="#FF7821"/><stop offset="1" stop-color="#ED4217"/>
+    </linearGradient>
+    <linearGradient id="glint" x2="0" y2="1">
+      <stop stop-color="#B2FFFF"/><stop offset="1" stop-color="#8DEEFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="crease" x1=".35" y1=".43" x2=".65" y2=".95">
+      <stop stop-color="#0A49BB" stop-opacity=".46"/><stop offset="1" stop-color="#0355C4" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14.4" fill="url(#tile)"/>
-  <rect id="rim" x="0.6" y="0.6" width="62.8" height="62.8" rx="13.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.2"/>
-
-  <g transform="translate(32 32) scale(0.9) translate(-32 -31.3)">
-  <!-- 盒身侧面的微弱明暗 -->
-  <g id="faces">
-    <path d="M14 25.5L32 34.5V50.5L14 41.5Z" fill="#FFFFFF" fill-opacity="0.05"/>
-    <path d="M32 34.5L50 25.5V41.5L32 50.5Z" fill="#FFFFFF" fill-opacity="0.11"/>
-    <path d="M14 25.5L32 16.5L50 25.5L32 34.5Z" fill="#64D2FF" fill-opacity="0.10"/>
+  <rect id="base" width="128" height="128" rx="29" fill="url(#tile)"/>
+  <g id="bevel">
+    <rect x=".6" y=".6" width="126.8" height="126.8" rx="28.4" fill="none" stroke="url(#edge)" stroke-width="1.2"/>
+    <rect x="1.8" y="1.8" width="124.4" height="124.4" rx="27.2" fill="none" stroke="#FFF" stroke-opacity=".8" stroke-width="1.6"/>
   </g>
 
-  <g fill="none" stroke="#F5F5F7" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 25.5L32 16.5L50 25.5L32 34.5Z"/>
-    <path d="M14 25.5V41.5L32 50.5L50 41.5V25.5"/>
-    <path d="M32 34.5V50.5"/>
-  </g>
-
-  <g fill="none" stroke="#64D2FF" stroke-width="2.9" stroke-linecap="round">
-    <path d="M27.02 22.82A6.5 6.5 0 0 1 36.98 22.82"/>
-    <path id="arc-outer" d="M21.39 16.39A15 15 0 0 1 42.61 16.39"/>
-  </g>
-  <circle cx="32" cy="27" r="2.3" fill="#64D2FF"/>
+  <g transform="translate(3.1 6.3) scale(.94)">
+    <ellipse cx="66" cy="112" rx="36" ry="7" fill="url(#shade)"/>
+    <ellipse cx="66" cy="74" rx="60" ry="32" fill="url(#shade)"/>
+    <!-- 网兜与篮圈后沿 -->
+    <g fill="none" stroke="url(#net)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M29 76 Q42 95 42 108 Q65 115 88 108 Q88 95 101 76"/>
+      <path d="M34 82 Q52 98 57 110 M50 82 Q70 101 73 110 M96 82 Q78 98 73 110 M80 82 Q60 101 57 110"/>
+    </g>
+    <ellipse cx="65" cy="74" rx="40" ry="9" fill="#DB531A" stroke="#FD8027" stroke-width="7"/>
+    <!-- 投送轨迹 -->
+    <g fill="url(#trail)">
+      <path d="M8 54 Q16 24 55 19 L55 26 Q24 29 8 54Z"/>
+      <path d="M16 61 Q22 39 50 33 L49 39 Q29 43 16 61Z"/>
+    </g>
+    <!-- 文件与折角 -->
+    <g transform="rotate(14 66 47)">
+      <path d="M48 15 H74 Q77 15 79 17 L91 29 Q93 31 93 34 V76 Q93 84 85 84 H48 Q40 84 40 76 V23 Q40 15 48 15Z" fill="#1956D3"/>
+      <path d="M48 13 H74 Q77 13 79 15 L91 27 Q93 29 93 32 V74 Q93 82 85 82 H48 Q40 82 40 74 V21 Q40 13 48 13Z" fill="url(#paper)"/>
+      <path d="M41 50 V22 Q41 14 49 14 H74" fill="none" stroke="url(#glint)" stroke-width="1.5"/>
+      <path d="M75 14 V23 Q75 29 78 32 L92 46 L93 32 L89 27Z" fill="url(#crease)"/>
+      <path d="M75 13 Q77 13 79 15 L91 27 Q93 29 93 31 H82 Q75 31 75 24Z" fill="url(#fold)"/>
+      <g fill="none" stroke="#FFF" stroke-width="5.2" stroke-linecap="round">
+        <path d="M50.5 44 Q66.5 30.5 82.5 44"/>
+        <path d="M57.5 51.5 Q66.5 44 75.5 51.5"/>
+      </g>
+      <circle cx="66.5" cy="59.5" r="3.6" fill="#FFF"/>
+    </g>
+    <!-- 篮圈前沿盖住纸张下端 -->
+    <path d="M25 74 C25 86 105 86 105 74" fill="none" stroke="#DC4916" stroke-width="10" stroke-linecap="round"/>
+    <path d="M25 73 C25 85 105 85 105 73" fill="none" stroke="url(#rim)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M26 71 C31 81 99 81 104 71" fill="none" stroke="#FFE69E" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 </svg>

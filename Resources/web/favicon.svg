@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>投篮 LanBox</title>
+  <!-- 16–32 px：放大折角和信号，篮网只留一组交叉线。 -->
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#D8EFFF"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".25" y1="0" x2=".6" y2="1">
+      <stop stop-color="#20C5FF"/><stop offset="1" stop-color="#1546DF"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7.25" fill="url(#tile)"/>
+  <path d="M7 19 Q10 23 10.5 27 Q16 29 21.5 27 Q22 23 25 19 M11 20 L19 27 M21 20 L13 27" fill="none" stroke="#2178E7" stroke-width="1.9" stroke-linejoin="round"/>
+  <ellipse cx="16" cy="18.5" rx="10.8" ry="2.9" fill="#EC591B"/>
+  <path d="M1.5 14 Q3 6 13 5 L12 7 Q6 7 1.5 14Z" fill="#50BBFF"/>
+  <g transform="rotate(13 16 12)">
+    <path d="M11 3 H19 L24 8 V21 H9 V5 Q9 3 11 3Z" fill="url(#paper)"/>
+    <path d="M19 3 L24 8 H21 Q19 8 19 6Z" fill="#CCF7FF"/>
+    <path d="M12 12 Q16.5 8 21 12 M14.2 14.6 Q16.5 12.6 18.8 14.6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="16.5" cy="17" r="1.1" fill="white"/>
+  </g>
+  <path d="M5.5 18.5 C6 22.7 26 22.7 26.5 18.5" fill="none" stroke="#FF781A" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

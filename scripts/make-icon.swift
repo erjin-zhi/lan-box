@@ -1,31 +1,12 @@
-// 由 Resources/web/logo.svg 生成 macOS App 图标、网页 touch icon 和预览图。
+// 由 Resources/web 下的两份 SVG 生成 macOS App 图标、网页 touch icon 和预览图。
 // 用法：swift scripts/make-icon.swift <输出目录>
-//
-// 小尺寸做了光学调整：32 px 及以下加粗线条，16 px 去掉外圈信号和侧面明暗，保证在 Finder 列表里也清晰。
 import AppKit
 
 let project = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/icon")
-let master = try String(contentsOf: project.appendingPathComponent("Resources/web/logo.svg"), encoding: .utf8)
-
-/// 按像素尺寸调整 SVG：线宽随尺寸变化，最小尺寸去掉细节。
-func svg(forPixels px: Int) -> String {
-    var s = master
-    let stroke: String
-    switch px {
-    case ...16: stroke = "5.8"
-    case ...32: stroke = "4.6"
-    case ...64: stroke = "3.6"
-    case ...128: stroke = "3.2"
-    default: stroke = "2.9"
-    }
-    s = s.replacingOccurrences(of: "stroke-width=\"2.9\"", with: "stroke-width=\"\(stroke)\"")
-    if px <= 16 {
-        s = s.replacingOccurrences(of: #"<path id="arc-outer"[^>]*/>"#, with: "", options: .regularExpression)
-        s = s.replacingOccurrences(of: #"<g id="faces">[\s\S]*?</g>"#, with: "", options: .regularExpression)
-    }
-    return s
-}
+let web = project.appendingPathComponent("Resources/web")
+let master = try String(contentsOf: web.appendingPathComponent("logo.svg"), encoding: .utf8)
+let compact = try String(contentsOf: web.appendingPathComponent("favicon.svg"), encoding: .utf8)
 
 func bitmap(_ px: Int, draw: (CGContext, CGRect) -> Void) -> Data {
     let rep = NSBitmapImageRep(
@@ -42,14 +23,13 @@ func bitmap(_ px: Int, draw: (CGContext, CGRect) -> Void) -> Data {
     return rep.representation(using: .png, properties: [:])!
 }
 
-func artwork(_ px: Int) -> NSImage { NSImage(data: Data(svg(forPixels: px).utf8))! }
-
 /// macOS 图标：按系统模板四周留 9.8%，加一层紧凑投影。
 func macIcon(_ px: Int) -> Data {
     bitmap(px) { ctx, rect in
         let side = CGFloat(px)
-        let tile = rect.insetBy(dx: side * 0.098, dy: side * 0.098)
-        let art = artwork(Int(tile.width.rounded()))
+        let inset = px <= 32 ? floor(side * 0.098) : side * 0.098
+        let tile = rect.insetBy(dx: inset, dy: inset)
+        let art = NSImage(data: Data((px <= 32 ? compact : master).utf8))!
         ctx.saveGState()
         ctx.setShadow(offset: CGSize(width: 0, height: -side * 0.01), blur: side * 0.02,
                       color: NSColor.black.withAlphaComponent(0.28).cgColor)
@@ -60,13 +40,11 @@ func macIcon(_ px: Int) -> Data {
 
 /// iOS 主屏图标会自己裁圆角，需要不透明的满版方图。
 func touchIcon(_ px: Int) -> Data {
-    bitmap(px) { ctx, rect in
-        ctx.setFillColor(NSColor(srgbRed: 0.18, green: 0.19, blue: 0.21, alpha: 1).cgColor)
-        ctx.fill(rect)
-        let s = svg(forPixels: px)
-            .replacingOccurrences(of: #"rx="14.4""#, with: #"rx="0""#)
-            .replacingOccurrences(of: #"<rect id="rim"[^>]*/>"#, with: "", options: .regularExpression)
-        NSImage(data: Data(s.utf8))!.draw(in: rect)
+    bitmap(px) { _, rect in
+        let square = master
+            .replacingOccurrences(of: #"rx="29""#, with: #"rx="0""#)
+            .replacingOccurrences(of: #"<g id="bevel">[\s\S]*?</g>"#, with: "", options: .regularExpression)
+        NSImage(data: Data(square.utf8))!.draw(in: rect)
     }
 }
 

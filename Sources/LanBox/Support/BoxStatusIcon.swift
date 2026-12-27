@@ -1,7 +1,6 @@
 import AppKit
 
-/// 菜单栏图标：与 App 标志（Resources/web/logo.svg）同一个线条盒，单色 template。
-/// 面板收起时是盒子和信号点；面板展开时多一道信号弧，表示正在对外展示。
+/// 22 pt 单色模板。篮筐保持不动，展开面板时文件变为实心，左侧出现两条投送轨迹。
 @MainActor
 enum BoxStatusIcon {
     static let closed = make(open: false)
@@ -9,40 +8,27 @@ enum BoxStatusIcon {
 
     static func image(isOpen: Bool) -> NSImage { isOpen ? open : closed }
 
-    private static func make(open: Bool) -> NSImage {
-        let image = NSImage(size: NSSize(width: 22, height: 22), flipped: true) { _ in
-            // logo.svg 用 64 单位网格；缩放到 22 pt 并居中
-            let k: CGFloat = 0.43
-            func p(_ x: CGFloat, _ y: CGFloat) -> NSPoint { NSPoint(x: (x - 32) * k + 11, y: (y - 31.3) * k + 11.4) }
-            NSColor.black.setStroke()
-            NSColor.black.setFill()
-            func stroke(_ points: [(CGFloat, CGFloat)], close: Bool = false) {
-                let path = NSBezierPath()
-                path.lineWidth = 1.35
-                path.lineCapStyle = .round
-                path.lineJoinStyle = .round
-                guard let first = points.first else { return }
-                path.move(to: p(first.0, first.1))
-                for point in points.dropFirst() { path.line(to: p(point.0, point.1)) }
-                if close { path.close() }
-                path.stroke()
-            }
-            stroke([(14, 25.5), (32, 16.5), (50, 25.5), (32, 34.5)], close: true)
-            stroke([(14, 25.5), (14, 41.5), (32, 50.5), (50, 41.5), (50, 25.5)])
-            stroke([(32, 34.5), (32, 50.5)])
+    /// Resources/icons/menubar-{closed,open}.svg 和对应的 PNG 预览均由这里导出。
+    static func svg(open: Bool) -> String {
+        let file = open ? """
+            <path fill="currentColor" stroke="none" d="M5.75 11.5L8.1 3.25Q8.5 1.5 10.25 1.9L13.8 2.85L12.95 6Q12.5 7.8 14.3 8.25L17.5 9.15L16.7 11.5Z M15 3.35L17.55 7.85L14.75 7.1Q14 6.9 14.2 6.15Z"/>
+            <path stroke-width="1.5" d="M2.5 4L5 4.67M3.25 7L4.25 7.25"/>
+          """ : """
+            <path stroke-width="1.5" d="M6.5 11L8.5 3.4Q8.8 2.1 10.1 2.5L14.5 3.7L17 8L16 11.5"/>
+            <path fill="currentColor" stroke="none" d="M14 3.15L13.3 5.7Q13 7.3 14.4 7.6L17.45 8.4Z"/>
+          """
 
-            let c = p(32, 27)
-            NSBezierPath(ovalIn: NSRect(x: c.x - 1.15, y: c.y - 1.15, width: 2.3, height: 2.3)).fill()
-            if open {
-                // flipped 坐标里，向上的弧是从 225° 到 315°
-                let arc = NSBezierPath()
-                arc.lineWidth = 1.35
-                arc.lineCapStyle = .round
-                arc.appendArc(withCenter: c, radius: 15 * k, startAngle: 225, endAngle: 315, clockwise: false)
-                arc.stroke()
-            }
-            return true
-        }
+        return """
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        \(file)
+          <path stroke-width="1.3" d="M4 11Q6 14.5 6 19.5L11 15.5L16 19.5Q16 14.5 18 11M6 11L11 15.5L16 11M5.5 14.8L11 19.5L16.5 14.8"/>
+          <path stroke-width="2" d="M3 11Q11 12 19 11"/>
+        </svg>
+        """
+    }
+
+    private static func make(open: Bool) -> NSImage {
+        let image = NSImage(data: Data(svg(open: open).utf8)) ?? NSImage(size: NSSize(width: 22, height: 22))
         image.isTemplate = true
         image.setName(open ? "LanBox.MenuBar.Open" : "LanBox.MenuBar.Closed")
         image.accessibilityDescription = open ? "LanBox，共享面板已打开" : "LanBox，共享面板已关闭"

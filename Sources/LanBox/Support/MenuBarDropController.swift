@@ -328,7 +328,7 @@ private final class DropDestinationView: NSView {
     override init(frame: NSRect) {
         super.init(frame: frame)
         registerForDraggedTypes([.fileURL])
-        setAccessibilityLabel("LanBox 文件投放盒")
+        setAccessibilityLabel("LanBox 文件投放篮筐")
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }

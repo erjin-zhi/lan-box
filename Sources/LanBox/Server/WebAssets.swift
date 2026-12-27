@@ -23,42 +23,22 @@ enum WebAssets {
 
     // MARK: 标志
 
-    /// Resources/web/logo.svg：App 图标、App 内标志、网页标志和 favicon 的唯一来源。
-    static let logoMaster: String = {
-        if let url = Bundle.main.url(forResource: "logo", withExtension: "svg", subdirectory: "web"),
-           let s = try? String(contentsOf: url, encoding: .utf8) { return s }
-        return (try? String(contentsOf: sourceWebDir.appendingPathComponent("logo.svg"), encoding: .utf8)) ?? ""
-    }()
-
-    /// 按显示像素做光学调整（与 scripts/make-icon.swift 同一套规则）：小尺寸加粗线条、去掉外圈信号。
-    static func logoSVG(forPixels px: Int) -> String {
-        var s = logoMaster
-        let stroke: String
-        switch px {
-        case ...16: stroke = "5.8"
-        case ...32: stroke = "4.6"
-        case ...64: stroke = "3.6"
-        case ...128: stroke = "3.2"
-        default: stroke = "2.9"
-        }
-        s = s.replacingOccurrences(of: "stroke-width=\"2.9\"", with: "stroke-width=\"\(stroke)\"")
-        if px <= 16 {
-            s = s.replacingOccurrences(of: #"<path id="arc-outer"[^>]*/>"#, with: "", options: .regularExpression)
-            s = s.replacingOccurrences(of: #"<g id="faces">[\s\S]*?</g>"#, with: "", options: .regularExpression)
-        }
-        return s
+    private static func svg(_ name: String) -> String {
+        let url = Bundle.main.url(forResource: name, withExtension: "svg", subdirectory: "web")
+            ?? sourceWebDir.appendingPathComponent("\(name).svg")
+        return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
     }
 
-    /// 浏览器标签页上只有 16–32 px，用加粗版本。
-    static let favicon = logoSVG(forPixels: 32)
+    static let logoMaster = svg("logo")
+    static let favicon = svg("favicon")
 
     @MainActor private static var logoCache: [Int: NSImage] = [:]
 
-    /// App 内标志（按点尺寸取图，内部按 2 倍像素做光学调整）。
+    /// App 内标志（16 pt 及以下使用与 Finder 小图标相同的简化版）。
     @MainActor static func logoImage(points: CGFloat) -> NSImage {
         let px = Int((points * 2).rounded())
         if let cached = logoCache[px] { return cached }
-        let image = NSImage(data: Data(logoSVG(forPixels: px).utf8)) ?? NSImage()
+        let image = NSImage(data: Data((px <= 32 ? favicon : logoMaster).utf8)) ?? NSImage()
         image.size = NSSize(width: points, height: points)
         logoCache[px] = image
         return image
