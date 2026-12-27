@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="LanBox">
+<meta name="apple-mobile-web-app-title" content="ToLAN">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>LanBox</title>
+<title>ToLAN</title>
 <style>
 :root {
   --bg: #f5f5f7;
@@ -357,7 +357,7 @@ button.onode { cursor: pointer; }
 <header class="topbar">
   <div class="topbar-inner">
     <img class="mark" src="/logo.svg" alt="" width="28" height="28">
-    <div class="brand">LanBox</div>
+    <div class="brand">ToLAN</div>
     <div class="spacer"></div>
     <button class="pill hidden" id="devicesBtn" type="button" aria-haspopup="dialog">
       <span class="dot on"></span><span id="devicesCount" class="num">1 台设备</span>
@@ -369,7 +369,7 @@ button.onode { cursor: pointer; }
   <div class="gate-card">
     <div class="node-icon" id="gateIcon"></div>
     <h1>输入访问码</h1>
-    <p>访问码显示在 Mac 菜单栏的 LanBox 面板中。扫描二维码打开则无需输入。</p>
+    <p>访问码显示在 Mac 菜单栏的 ToLAN 面板中。扫描二维码打开则无需输入。</p>
     <form id="pinForm" autocomplete="off">
       <div class="pin" id="pinBoxes">
         <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -919,7 +919,8 @@ button.onode { cursor: pointer; }
 
     return { sync: sync, bubble: bubble, draw: draw };
   })();
-  window.LanBoxStage = Stage;
+  window.ToLANStage = Stage;
+  window.LanBoxStage = Stage; // 兼容旧版网页调试入口。
 
   function renderDevicesPill() {
     var others = S.devices.filter(function (d) { return !d.host; }).length;
@@ -1055,7 +1056,7 @@ button.onode { cursor: pointer; }
       var empty = el('div', 'empty');
       empty.innerHTML = '<div class="empty-icon">' + ICONS.inbox + '</div>' +
         (S.path ? '<h2>这个文件夹是空的</h2><p>' + (canUpload ? '上传的文件会保存到 Mac 的这个文件夹中。' : '没有可以下载的内容。') + '</p>'
-          : '<h2>Mac 还没有共享文件</h2><p>在 Mac 上把文件拖进 LanBox，它们会立即出现在这里。' + (canUpload ? '你也可以把文件上传给 Mac' + (DESKTOP ? '，拖进这个页面或按 ' + PASTE_KEY + ' 粘贴都可以。' : '。') : '') + '</p>');
+          : '<h2>Mac 还没有共享文件</h2><p>在 Mac 上把文件拖进 ToLAN，它们会立即出现在这里。' + (canUpload ? '你也可以把文件上传给 Mac' + (DESKTOP ? '，拖进这个页面或按 ' + PASTE_KEY + ' 粘贴都可以。' : '。') : '') + '</p>');
       if (canUpload) {
         var b = el('button', 'btn secondary', '选择要上传的文件');
         b.addEventListener('click', function () { $('fileInput').click(); });
@@ -1144,7 +1145,7 @@ button.onode { cursor: pointer; }
     S.connected = false;
     if (S.info) renderLink();
     var box = $('list'); box.className = 'list';
-    box.innerHTML = '<div class="empty"><div class="empty-icon">' + ICONS.offline + '</div><h2>无法连接到 Mac</h2><p>确认 Mac 上的 LanBox 正在共享，并且两台设备在同一个网络中。</p></div>';
+    box.innerHTML = '<div class="empty"><div class="empty-icon">' + ICONS.offline + '</div><h2>无法连接到 Mac</h2><p>确认 Mac 上的 ToLAN 正在共享，并且两台设备在同一个网络中。</p></div>';
     var b = el('button', 'btn secondary', '重试'); b.addEventListener('click', function () { location.reload(); });
     box.firstChild.appendChild(b);
   }

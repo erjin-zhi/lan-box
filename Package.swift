@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "LanBox",
+    name: "ToLAN",
     platforms: [.macOS(.v26)],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
     ],
     targets: [
         .executableTarget(
-            name: "LanBox",
+            name: "ToLAN",
             dependencies: [.product(name: "Sparkle", package: "Sparkle")],
             path: "Sources/LanBox",
             linkerSettings: [
@@ -23,8 +23,8 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "LanBoxTests",
-            dependencies: ["LanBox"],
+            name: "ToLANTests",
+            dependencies: ["ToLAN"],
             path: "Tests/LanBoxTests"
         ),
     ],

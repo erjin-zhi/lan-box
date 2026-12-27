@@ -2,7 +2,7 @@ import AppKit
 import Sparkle
 
 /// Runs only inside disposable apps created by scripts/test-updater.sh.
-/// No LanBox bundle, preferences, files, or running process is targeted.
+/// No ToLAN bundle, preferences, files, or running process is targeted.
 @MainActor
 final class UpdaterSmoke: NSObject, NSApplicationDelegate, SPUUserDriver, SPUUpdaterDelegate {
     private var updater: SPUUpdater?

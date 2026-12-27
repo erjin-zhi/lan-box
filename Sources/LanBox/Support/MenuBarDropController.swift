@@ -52,12 +52,12 @@ enum MenuBarDropGeometry {
         for operation: NSDragOperation in preferCopy ? [.copy, .link] : [.link, .copy] {
             if allowed.contains(operation) { return operation }
         }
-        // Never advertise a move: LanBox does not remove the source file.
+        // Never advertise a move: ToLAN does not remove the source file.
         return []
     }
 }
 
-/// Shows a spring-loaded destination without activating LanBox or disturbing Finder.
+/// Shows a spring-loaded destination without activating ToLAN or disturbing Finder.
 @MainActor
 final class MenuBarDropController {
     let state = MenuBarDropState()
@@ -328,7 +328,7 @@ private final class DropDestinationView: NSView {
     override init(frame: NSRect) {
         super.init(frame: frame)
         registerForDraggedTypes([.fileURL])
-        setAccessibilityLabel("LanBox 文件投放篮筐")
+        setAccessibilityLabel("ToLAN 文件投放篮筐")
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }

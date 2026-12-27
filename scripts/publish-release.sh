@@ -6,7 +6,7 @@ VERSION="$(python3 scripts/release-config.py get version)"
 REPOSITORY="$(python3 scripts/release-config.py get repository)"
 OUTPUT="$PWD/build/release/$VERSION"
 TAG="v$VERSION"
-ARCHIVE="LanBox-${VERSION}-macOS-universal.zip"
+ARCHIVE="ToLAN-${VERSION}-macOS-universal.zip"
 
 python3 scripts/release-config.py check-publish "$OUTPUT"
 [[ -f "$OUTPUT/release-notes.md" ]] || { echo "缺少 Release 说明。" >&2; exit 1; }
@@ -18,10 +18,10 @@ if gh release view "$TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
   gh release upload "$TAG" --repo "$REPOSITORY" --clobber \
     "$OUTPUT/$ARCHIVE" "$OUTPUT/appcast.xml" "$OUTPUT/SHA256SUMS.txt"
   gh release edit "$TAG" --repo "$REPOSITORY" \
-    --title "LanBox $TAG" --notes-file "$OUTPUT/release-notes.md"
+    --title "ToLAN $TAG" --notes-file "$OUTPUT/release-notes.md"
 else
   gh release create "$TAG" --repo "$REPOSITORY" --verify-tag --draft \
-    --title "LanBox $TAG" --notes-file "$OUTPUT/release-notes.md" \
+    --title "ToLAN $TAG" --notes-file "$OUTPUT/release-notes.md" \
     "$OUTPUT/$ARCHIVE" "$OUTPUT/appcast.xml" "$OUTPUT/SHA256SUMS.txt"
 fi
 

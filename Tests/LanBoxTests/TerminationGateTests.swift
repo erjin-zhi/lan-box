@@ -1,6 +1,6 @@
 import Network
 import XCTest
-@testable import LanBox
+@testable import ToLAN
 
 final class TerminationGateTests: XCTestCase {
     private func connection() -> HTTPConnection {

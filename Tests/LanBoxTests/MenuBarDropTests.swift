@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import LanBox
+@testable import ToLAN
 
 final class MenuBarDropTests: XCTestCase {
     func testMovingAWindowDoesNotReuseFilesLeftByAnEarlierDrag() {

@@ -1,6 +1,12 @@
-# 发布 LanBox 更新
+# 发布 ToLAN 更新
 
-LanBox 通过 Sparkle 检查 GitHub 最新正式 Release 的 `appcast.xml`。安装包和更新源均使用 Ed25519 签名，私钥保留在发布者 Mac 的登录钥匙串中，不放进 Git 或 Release。
+ToLAN 通过 Sparkle 检查 GitHub 最新正式 Release 的 `appcast.xml`。安装包和更新源均使用 Ed25519 签名，私钥保留在发布者 Mac 的登录钥匙串中，不放进 Git 或 Release。
+
+## 更名兼容性
+
+从 v1.1.2 起，应用名、可执行文件和发布压缩包前缀统一为 `ToLAN`。保留应用标识 `app.lanbox.mac`、原钥匙串账号、签名公钥与 `erjin-zhi/lan-box` 更新源，供旧版原位升级。Swift 源码和测试目录仍使用原路径。首次通过 Sparkle 升级后，磁盘上的外层应用路径可能沿用 `LanBox.app`。
+
+Homebrew 配方为 `erjin-zhi/tap/tolan`。Tap 根目录的 `cask_renames.json` 负责将旧名称 `lan-box` 映射到 `tolan`。
 
 ## 一次性设置
 
@@ -44,6 +50,6 @@ Sparkle 工具位于该目录下的 `artifacts/sparkle/Sparkle/bin/`。`build-ap
 
 构建脚本完整嵌入 Sparkle framework，保留符号链接、helper 可执行权限与许可文件，并从内向外签名。不能用 `codesign --deep` 重签整个应用来替代这一流程；`--deep` 只用于签名验证。
 
-应用在系统本地缓存中组装与签名，`build/LanBox.app` 是指向产物的符号链接，仍可直接用 `open build/LanBox.app` 启动。发布 ZIP 在系统临时目录中制作并解包验证，再放入项目的 `build/release/`。这样可避免 Documents/iCloud 的 File Provider 给 `.app` 和 `.xpc` 异步添加 FinderInfo，导致签名失败。安装使用时请从 Release ZIP 解压并移入「应用程序」。
+应用在系统本地缓存中组装与签名，`build/ToLAN.app` 是指向产物的符号链接，仍可直接用 `open build/ToLAN.app` 启动。发布 ZIP 在系统临时目录中制作并解包验证，再放入项目的 `build/release/`。这样可避免 Documents/iCloud 的 File Provider 给 `.app` 和 `.xpc` 异步添加 FinderInfo，导致签名失败。安装使用时请从 Release ZIP 解压并移入「应用程序」。
 
 1.0.0 没有更新器，用户需手动安装一次 1.1.0。此后可在应用中检查更新，默认每天自动检查；安装与重启由用户确认。需要改变更新源或签名密钥时，先阅读 [Sparkle 发布文档](https://sparkle-project.org/documentation/publishing/) 与 [密钥轮换说明](https://sparkle-project.org/documentation/#rotating-signing-keys)。

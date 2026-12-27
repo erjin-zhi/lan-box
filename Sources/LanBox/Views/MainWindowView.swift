@@ -46,7 +46,7 @@ struct MainWindowView: View {
             HStack(spacing: 10) {
                 AppMark(size: 34)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("LanBox").font(.title3.weight(.semibold))
+                    Text("ToLAN").font(.title3.weight(.semibold))
                     HStack(spacing: 5) {
                         StatusDot(color: model.statusColor)
                         Text(model.statusText).font(.caption).foregroundStyle(.secondary)

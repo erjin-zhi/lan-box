@@ -1,7 +1,7 @@
 import AppKit
 import QuartzCore
 import XCTest
-@testable import LanBox
+@testable import ToLAN
 
 final class MenuBarDropPanelTests: XCTestCase {
     func testNativeDestinationOwnsTheArtworkAndOuterPadding() async throws {

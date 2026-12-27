@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>投篮 LanBox</title>
+  <title>投篮 ToLAN</title>
   <!-- 16–32 px：放大折角和信号，篮网只留一组交叉线。 -->
   <defs>
     <linearGradient id="tile" x2="0" y2="1">

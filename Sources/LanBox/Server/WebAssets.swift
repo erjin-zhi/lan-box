@@ -12,7 +12,7 @@ enum WebAssets {
     static func indexHTML() -> Data {
         if let bundledIndex { return bundledIndex }
         return (try? Data(contentsOf: sourceWebDir.appendingPathComponent("index.html")))
-            ?? Data("<h1>LanBox</h1><p>网页资源缺失。</p>".utf8)
+            ?? Data("<h1>ToLAN</h1><p>网页资源缺失。</p>".utf8)
     }
 
     static let touchIcon: Data = {

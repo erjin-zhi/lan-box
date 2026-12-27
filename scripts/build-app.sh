@@ -17,19 +17,19 @@ esac
 BUILD="$(date -u +%Y%m%d%H%M%S)"
 python3 scripts/release-config.py get version >/dev/null
 swift build "${BUILD_ARGS[@]}"
-BIN="$(swift build "${BUILD_ARGS[@]}" --show-bin-path)/LanBox"
+BIN="$(swift build "${BUILD_ARGS[@]}" --show-bin-path)/ToLAN"
 SPARKLE_ROOT="$SWIFT_BUILD_DIR/artifacts/sparkle/Sparkle"
 SPARKLE_SOURCE="$SPARKLE_ROOT/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
 [[ -d "$SPARKLE_SOURCE" ]] || { echo "构建目录中缺少 Sparkle.framework：$SPARKLE_SOURCE" >&2; exit 1; }
 
 # Documents/iCloud 的 File Provider 会异步给 .app/.xpc 附加 FinderInfo。
 # 在系统本地缓存中完成组装和签名；项目内仅保留同名入口，避免清理 xattr 的竞态。
-BUILD_WORK="$(mktemp -d "$(getconf DARWIN_USER_CACHE_DIR)/LanBox-build.XXXXXXXX")"
-APP="$BUILD_WORK/LanBox.app"
+BUILD_WORK="$(mktemp -d "$(getconf DARWIN_USER_CACHE_DIR)/ToLAN-build.XXXXXXXX")"
+APP="$BUILD_WORK/ToLAN.app"
 BUILD_SUCCEEDED=false
 trap 'if [[ "$BUILD_SUCCEEDED" != true ]]; then rm -rf "$BUILD_WORK"; fi' EXIT
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web" "$APP/Contents/Frameworks"
-cp "$BIN" "$APP/Contents/MacOS/LanBox"
+cp "$BIN" "$APP/Contents/MacOS/ToLAN"
 cp Resources/web/index.html Resources/web/logo.svg Resources/web/favicon.svg "$APP/Contents/Resources/web/"
 ditto --norsrc --noextattr --noqtn --noacl "$SPARKLE_SOURCE" "$APP/Contents/Frameworks/Sparkle.framework"
 cp "$SPARKLE_ROOT/LICENSE" "$APP/Contents/Resources/Sparkle-LICENSE.txt"
@@ -55,7 +55,7 @@ touch "$APP"
 xattr -cr "$APP"
 codesign --verify --deep --strict "$APP"
 mkdir -p build
-rm -rf build/LanBox.app
-ln -s "$APP" build/LanBox.app
+rm -rf build/ToLAN.app
+ln -s "$APP" build/ToLAN.app
 BUILD_SUCCEEDED=true
-echo "已生成 build/LanBox.app（构建 $BUILD，签名产物：$APP）"
+echo "已生成 build/ToLAN.app（构建 $BUILD，签名产物：$APP）"

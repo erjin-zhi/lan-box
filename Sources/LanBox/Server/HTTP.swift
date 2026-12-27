@@ -69,7 +69,7 @@ struct HTTPHead {
             names.insert(k.lowercased())
         }
         if !names.contains("connection") { s += "Connection: close\r\n" }
-        s += "Server: LanBox\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n\r\n"
+        s += "Server: ToLAN\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n\r\n"
         return Data(s.utf8)
     }
 

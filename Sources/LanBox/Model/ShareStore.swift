@@ -130,7 +130,7 @@ struct ShareStore: Sendable {
                 }
                 created.append(dest)
             } catch {
-                NSLog("LanBox: 无法加入 \(src.path): \(error)")
+                NSLog("ToLAN: 无法加入 \(src.path): \(error)")
             }
         }
         return created

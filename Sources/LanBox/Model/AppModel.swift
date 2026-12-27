@@ -61,7 +61,7 @@ final class AppModel: ObservableObject {
             AppModel.applyDockPolicy(showInDock)
         }
     }
-    /// 系统设置里关闭了 LanBox 的通知（或从未授权）。
+    /// 系统设置里关闭了 ToLAN 的通知（或从未授权）。
     @Published private(set) var notificationsBlocked = false
     /// 离开 App 期间收到的文件数，显示在 Dock 图标上，回到 App 时清零。
     private var unseenReceived = 0

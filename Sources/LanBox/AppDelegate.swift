@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             button.target = self
             button.action = #selector(togglePopover)
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            button.toolTip = "LanBox — 局域网文件共享"
+            button.toolTip = "ToLAN — 局域网文件共享"
             // 把文件拖到菜单栏图标上即可加入共享
             button.window?.registerForDraggedTypes([.fileURL])
             button.window?.delegate = self
@@ -99,7 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
                 styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                 backing: .buffered, defer: false
             )
-            window.title = "LanBox"
+            window.title = "ToLAN"
             window.titleVisibility = .hidden
             window.titlebarAppearsTransparent = true
             // 标题栏被内容覆盖，允许拖动空白处移动窗口
@@ -125,7 +125,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         return true
     }
 
-    /// 文件拖到 Dock 图标上，或在 Finder 里“打开方式 → LanBox”。
+    /// 文件拖到 Dock 图标上，或在 Finder 里“打开方式 → ToLAN”。
     func application(_ sender: NSApplication, open urls: [URL]) {
         let files = urls.filter(\.isFileURL)
         guard !files.isEmpty else { return }
@@ -154,15 +154,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             return i
         }
 
-        submenu("LanBox", [
-            item("关于 LanBox", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+        submenu("ToLAN", [
+            item("关于 ToLAN", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
             item("检查更新…", #selector(AppUpdater.checkForUpdates(_:)), target: AppUpdater.shared),
             .separator(),
-            item("隐藏 LanBox", #selector(NSApplication.hide(_:)), "h"),
+            item("隐藏 ToLAN", #selector(NSApplication.hide(_:)), "h"),
             item("隐藏其他", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]),
             item("全部显示", #selector(NSApplication.unhideAllApplications(_:))),
             .separator(),
-            item("退出 LanBox", #selector(NSApplication.terminate(_:)), "q"),
+            item("退出 ToLAN", #selector(NSApplication.terminate(_:)), "q"),
         ])
         submenu("文件", [
             item("加入文件…", #selector(addFiles(_:)), "o", target: self),
@@ -183,7 +183,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             item("全选", #selector(NSText.selectAll(_:)), "a"),
         ])
         submenu("窗口", [
-            item("LanBox 主窗口", #selector(showMainWindow), "1", target: self),
+            item("ToLAN 主窗口", #selector(showMainWindow), "1", target: self),
             item("最小化", #selector(NSWindow.performMiniaturize(_:)), "m"),
             item("缩放", #selector(NSWindow.performZoom(_:))),
             .separator(),
@@ -389,7 +389,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
                     let failure = NSAlert()
                     failure.messageText = "未能保存全部收到的文件"
                     failure.informativeText = model.lastError ?? "文件仍保留在共享文件夹中，请先保存，再退出或安装更新。"
-                    failure.addButton(withTitle: "返回 LanBox")
+                    failure.addButton(withTitle: "返回 ToLAN")
                     failure.runModal()
                     return .terminateCancel
                 }

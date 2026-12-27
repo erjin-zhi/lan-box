@@ -16,7 +16,7 @@ final class AppUpdater: NSObject, ObservableObject, NSMenuItemValidation {
     private var cancellables: Set<AnyCancellable> = []
 
     private override init() {
-        unavailableReason = "请使用打包后的 LanBox.app 检查更新"
+        unavailableReason = "请使用打包后的 ToLAN.app 检查更新"
         super.init()
     }
 
@@ -71,7 +71,7 @@ final class AppUpdater: NSObject, ObservableObject, NSMenuItemValidation {
     static func configurationIssue(in bundle: Bundle) -> String? {
         guard bundle.bundleURL.pathExtension == "app",
               bundle.object(forInfoDictionaryKey: "CFBundlePackageType") as? String == "APPL" else {
-            return "请使用打包后的 LanBox.app 检查更新"
+            return "请使用打包后的 ToLAN.app 检查更新"
         }
         guard let feed = bundle.object(forInfoDictionaryKey: "SUFeedURL") as? String,
               let url = URL(string: feed), url.scheme == "https", url.host?.isEmpty == false,

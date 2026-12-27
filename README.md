@@ -2,7 +2,7 @@
   <img src="Resources/web/logo.svg" width="100" height="100" alt="蓝色文件带着无线信号落进橙色篮筐">
 </p>
 
-<h1 align="center">投篮 LanBox</h1>
+<h1 align="center">投篮 ToLAN</h1>
 
 <p align="center"><strong>把文件投进局域网（LAN），手机扫码就能接住。</strong></p>
 
@@ -31,15 +31,30 @@
 
 ```bash
 brew tap erjin-zhi/tap
-brew trust erjin-zhi/tap # Homebrew 7+ 首次需要
-brew install --cask lan-box
+brew trust --cask erjin-zhi/tap/tolan # Homebrew 7+ 首次需要
+brew install --cask erjin-zhi/tap/tolan
 ```
 
-也可以前往 [GitHub Releases](https://github.com/erjin-zhi/lan-box/releases/latest) 手动下载 `macOS-universal.zip`（支持 Apple Silicon 与 Intel，需 macOS 26+），解压后将 `LanBox.app` 拖入「应用程序」。
+也可以前往 [GitHub Releases](https://github.com/erjin-zhi/lan-box/releases/latest) 手动下载 `macOS-universal.zip`（支持 Apple Silicon 与 Intel，需 macOS 26+），解压后将 `ToLAN.app` 拖入「应用程序」。
 
 <p align="center">
-  <img src="docs/images/mac-main.png" width="980" alt="LanBox Mac 主窗口：左侧为共享地址、二维码和在线设备，右侧为共享文件列表">
+  <img src="docs/images/mac-main.png" width="980" alt="ToLAN Mac 主窗口：左侧为共享地址、二维码和在线设备，右侧为共享文件列表">
 </p>
+
+### 已经安装过 LanBox？
+
+从 v1.1.2 起，LanBox 更名为 **投篮 ToLAN**。共享设置、访问码和更新渠道沿用旧版。请选择原来的安装方式升级，避免同时保留两份应用。
+
+- **Homebrew** 用户请先运行以下命令。原配方 `lan-box` 已迁移至 `tolan`。
+
+  ```bash
+  brew update
+  brew trust --cask erjin-zhi/tap/tolan # Homebrew 7+ 首次需要
+  brew upgrade --cask --greedy erjin-zhi/tap/tolan
+  ```
+
+- **应用内更新** 用户可在 v1.1.0 或 v1.1.1 中点击「检查更新…」。更新后原路径可能仍为 `LanBox.app`，可在「关于 ToLAN」确认版本。
+- **手动更新** 请先完成传输、保存临时文件并退出旧版。将旧版应用移出「应用程序」，再放入新版 `ToLAN.app`。无需删除偏好设置或共享目录。
 
 ## 功能
 
@@ -57,7 +72,7 @@ brew install --cask lan-box
 ## 界面预览
 
 <p align="center">
-  <img src="docs/images/browser-mobile.png" width="320" alt="手机浏览器中的 LanBox，可查看连接设备、下载文件并上传到 Mac">
+  <img src="docs/images/browser-mobile.png" width="320" alt="手机浏览器中的 ToLAN，可查看连接设备、下载文件并上传到 Mac">
 </p>
 
 <p align="center">手机扫码打开网页，即可查看共享文件、下载或上传。</p>
@@ -65,15 +80,15 @@ brew install --cask lan-box
 <details>
   <summary>查看电脑浏览器界面</summary>
   <br>
-  <img src="docs/images/browser-desktop.png" width="980" alt="电脑浏览器中的 LanBox 文件列表和设备连接状态">
+  <img src="docs/images/browser-desktop.png" width="980" alt="电脑浏览器中的 ToLAN 文件列表和设备连接状态">
 </details>
 
 截图使用演示文件、地址和设备数据，手机视图由浏览器模拟。
 
 ## 使用与说明
 
-1. 通过上方 [Homebrew 命令](#快捷安装)一键安装，或前往 **[Releases 下载最新版](https://github.com/erjin-zhi/lan-box/releases/latest)**，下载 `macOS-universal.zip` 解压后将 `LanBox.app` 拖入「应用程序」。需要 **macOS 26 或更高版本**，同时支持 Apple Silicon 和 Intel。
-2. 打开 LanBox，允许系统提示的局域网访问与传入连接，把需要共享的文件拖进窗口。
+1. 通过上方 [Homebrew 命令](#快捷安装)一键安装，或前往 **[Releases 下载最新版](https://github.com/erjin-zhi/lan-box/releases/latest)**，下载 `macOS-universal.zip` 解压后将 `ToLAN.app` 拖入「应用程序」。需要 **macOS 26 或更高版本**，同时支持 Apple Silicon 和 Intel。
+2. 打开 ToLAN，允许系统提示的局域网访问与传入连接，把需要共享的文件拖进窗口。
 3. 让另一台设备连接同一网络，扫描二维码或打开拷贝的链接。点击文件可预览或下载，点击「上传到 Mac」可把文件传回来。
 
 > [!NOTE]
@@ -81,7 +96,7 @@ brew install --cask lan-box
 
 ### 保持更新
 
-从 **v1.1.0** 起，LanBox 会自动检查更新，发现新版本后提示下载安装。也可以在应用菜单或齿轮设置中点击「检查更新…」，并通过「自动检查更新」开关调整偏好。
+从 **v1.1.0** 起，ToLAN 会自动检查更新，发现新版本后提示下载安装。也可以在应用菜单或齿轮设置中点击「检查更新…」，并通过「自动检查更新」开关调整偏好。
 
 更新检查通过 HTTPS 访问 GitHub，不会上传共享文件；更新信息和安装包均经过签名验证。安装重启时，会提醒处理正在进行的传输和临时收到的文件。
 
@@ -95,8 +110,8 @@ brew install --cask lan-box
 
 ### 连接与访问
 
-LanBox 面向同一局域网使用，文件直接在设备间传输。当前连接使用 HTTP，适合可信的家庭或办公网络。共享链接和二维码包含访问码，请只发给需要访问的人；更换访问码后，已连接设备需要重新验证。
+ToLAN 面向同一局域网使用，文件直接在设备间传输。当前连接使用 HTTP，适合可信的家庭或办公网络。共享链接和二维码包含访问码，请只发给需要访问的人；更换访问码后，已连接设备需要重新验证。
 
-如果另一台设备打不开网页，请检查双方是否在同一网络、Mac 是否仍在共享，以及防火墙是否允许 LanBox 接收连接。访客 Wi-Fi 或开启设备隔离的网络可能无法互相访问。
+如果另一台设备打不开网页，请检查双方是否在同一网络、Mac 是否仍在共享，以及防火墙是否允许 ToLAN 接收连接。访客 Wi-Fi 或开启设备隔离的网络可能无法互相访问。
 
 自动更新由 [Sparkle](https://sparkle-project.org/) 提供。

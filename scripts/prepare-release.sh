@@ -21,11 +21,11 @@ swift package --disable-keychain --scratch-path "$SWIFT_BUILD_DIR" resolve
 }
 ./scripts/build-app.sh release universal
 mkdir -p build/release
-STAGING="$(mktemp -d "$(getconf DARWIN_USER_TEMP_DIR)/LanBox-release.XXXXXXXX")"
+STAGING="$(mktemp -d "$(getconf DARWIN_USER_TEMP_DIR)/ToLAN-release.XXXXXXXX")"
 trap 'rm -rf "$STAGING"' EXIT
-ARCHIVE="LanBox-${VERSION}-macOS-universal.zip"
+ARCHIVE="ToLAN-${VERSION}-macOS-universal.zip"
 OUTPUT="$PWD/build/release/$VERSION"
-APP_BUNDLE="$PWD/build/LanBox.app"
+APP_BUNDLE="$PWD/build/ToLAN.app"
 APP_BUNDLE="${APP_BUNDLE:A}"
 
 # 只打包应用，保留 framework 符号链接和可执行权限。
@@ -41,9 +41,9 @@ cp "$NOTES" "$STAGING/${ARCHIVE%.zip}.md"
 
 # 检查下载者拿到的实际归档，而不仅仅是打包前的应用。
 ditto -x -k "$STAGING/$ARCHIVE" "$STAGING/verify"
-codesign --verify --deep --strict "$STAGING/verify/LanBox.app"
-[[ "$(lipo -archs "$STAGING/verify/LanBox.app/Contents/MacOS/LanBox")" == "x86_64 arm64" || \
-   "$(lipo -archs "$STAGING/verify/LanBox.app/Contents/MacOS/LanBox")" == "arm64 x86_64" ]] || {
+codesign --verify --deep --strict "$STAGING/verify/ToLAN.app"
+[[ "$(lipo -archs "$STAGING/verify/ToLAN.app/Contents/MacOS/ToLAN")" == "x86_64 arm64" || \
+   "$(lipo -archs "$STAGING/verify/ToLAN.app/Contents/MacOS/ToLAN")" == "arm64 x86_64" ]] || {
   echo "Release 必须同时包含 arm64 与 x86_64。" >&2; exit 1
 }
 (cd "$STAGING" && shasum -a 256 "$ARCHIVE" appcast.xml > SHA256SUMS.txt)

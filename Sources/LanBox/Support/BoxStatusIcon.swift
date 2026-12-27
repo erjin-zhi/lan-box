@@ -30,8 +30,8 @@ enum BoxStatusIcon {
     private static func make(open: Bool) -> NSImage {
         let image = NSImage(data: Data(svg(open: open).utf8)) ?? NSImage(size: NSSize(width: 22, height: 22))
         image.isTemplate = true
-        image.setName(open ? "LanBox.MenuBar.Open" : "LanBox.MenuBar.Closed")
-        image.accessibilityDescription = open ? "LanBox，共享面板已打开" : "LanBox，共享面板已关闭"
+        image.setName(open ? "ToLAN.MenuBar.Open" : "ToLAN.MenuBar.Closed")
+        image.accessibilityDescription = open ? "ToLAN，共享面板已打开" : "ToLAN，共享面板已关闭"
         return image
     }
 }

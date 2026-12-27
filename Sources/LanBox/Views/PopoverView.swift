@@ -95,7 +95,7 @@ struct PopoverView: View {
         HStack(spacing: 10) {
             AppMark(size: 30)
             VStack(alignment: .leading, spacing: 1) {
-                Text("LanBox").font(.headline)
+                Text("ToLAN").font(.headline)
                 HStack(spacing: 5) {
                     StatusDot(color: model.statusColor)
                     Text(model.statusText).font(.caption).foregroundStyle(.secondary)
@@ -206,7 +206,7 @@ struct SettingsMenu: View {
                 }
             }
             Divider()
-            Button("退出 LanBox", action: quit).keyboardShortcut("q")
+            Button("退出 ToLAN", action: quit).keyboardShortcut("q")
         } label: {
             Image(systemName: "gearshape")
         }

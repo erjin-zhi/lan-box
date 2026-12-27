@@ -47,13 +47,13 @@ def write_plist(app, build):
     require(re.fullmatch(r'\d{14}', build), '构建号必须为 14 位 UTC 时间戳')
     value = {
         'CFBundleIdentifier': 'app.lanbox.mac',
-        'CFBundleName': 'LanBox', 'CFBundleDisplayName': 'LanBox',
-        'CFBundleExecutable': 'LanBox', 'CFBundlePackageType': 'APPL',
+        'CFBundleName': 'ToLAN', 'CFBundleDisplayName': 'ToLAN',
+        'CFBundleExecutable': 'ToLAN', 'CFBundlePackageType': 'APPL',
         'CFBundleShortVersionString': c['version'], 'CFBundleVersion': build,
         'CFBundleIconFile': 'AppIcon', 'CFBundleDevelopmentRegion': 'zh_CN',
         'LSMinimumSystemVersion': '26.0', 'LSUIElement': True,
         'LSApplicationCategoryType': 'public.app-category.utilities',
-        'NSLocalNetworkUsageDescription': 'LanBox 需要使用局域网，让同一网络中的手机和电脑访问你共享的文件。',
+        'NSLocalNetworkUsageDescription': 'ToLAN 需要使用局域网，让同一网络中的手机和电脑访问你共享的文件。',
         'NSSupportsAutomaticTermination': False,
         'CFBundleDocumentTypes': [{
             'CFBundleTypeName': '共享的项目', 'CFBundleTypeRole': 'Viewer',
@@ -69,13 +69,14 @@ def write_plist(app, build):
 
 
 def archive_path(directory, c):
-    return directory / f"LanBox-{c['version']}-macOS-universal.zip"
+    return directory / f"ToLAN-{c['version']}-macOS-universal.zip"
 
 
 def app_info(archive):
     with zipfile.ZipFile(archive) as z:
-        require(all(n.startswith('LanBox.app/') for n in z.namelist()), 'ZIP 应只包含 LanBox.app')
-        return plistlib.loads(z.read('LanBox.app/Contents/Info.plist'))
+        require(all(n.startswith('ToLAN.app/') for n in z.namelist()), 'ZIP 应只包含 ToLAN.app')
+        require('ToLAN.app/Contents/MacOS/ToLAN' in z.namelist(), 'ZIP 缺少 ToLAN 可执行文件')
+        return plistlib.loads(z.read('ToLAN.app/Contents/Info.plist'))
 
 
 def manifest(directory):
@@ -109,6 +110,8 @@ def validate(directory, publication=False):
     archive = archive_path(directory, c)
     info = app_info(archive)
     require(info['CFBundleIdentifier'] == 'app.lanbox.mac', '发布元数据不一致')
+    require(all(info.get(field) == 'ToLAN' for field in ('CFBundleName', 'CFBundleDisplayName', 'CFBundleExecutable')),
+            '应用显示名称与可执行文件名必须为 ToLAN')
     require(info['CFBundleShortVersionString'] == c['version'], '发布元数据不一致')
     require(info['SUPublicEDKey'] == c['publicEDKey'], '发布元数据不一致')
     require(info['SUFeedURL'] == c['feedURL'], '发布元数据不一致')
