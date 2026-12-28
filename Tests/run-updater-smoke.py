@@ -51,7 +51,7 @@ def main():
     signer = sparkle / "bin/sign_update"
     public_key = run([sparkle / "bin/generate_keys", "--account", options.account, "-p"])
     # The private key stays in Keychain; only the public key and signatures are read.
-    work = Path(tempfile.mkdtemp(prefix="lanbox-updater-smoke-"))
+    work = Path(tempfile.mkdtemp(prefix="tolan-updater-smoke-"))
     report_dir = REPO / "output/updater-smoke"
     report_dir.mkdir(parents=True, exist_ok=True)
     # A failed rerun must never leave an earlier success report looking current.

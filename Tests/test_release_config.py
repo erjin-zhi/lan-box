@@ -156,7 +156,7 @@ class ReleaseValidationTests(unittest.TestCase):
                 self.save_metadata()
 
     def test_uncommitted_worktree_is_rejected(self):
-        self.working_changes = ' M Sources/LanBox/main.swift'
+        self.working_changes = ' M Sources/ToLAN/main.swift'
         with self.assertRaisesRegex(ValueError, '源代码更改'):
             self.validate(publication=True)
 

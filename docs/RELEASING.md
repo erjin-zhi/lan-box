@@ -4,7 +4,7 @@ ToLAN 通过 Sparkle 检查 GitHub 最新正式 Release 的 `appcast.xml`。安�
 
 ## 更名兼容性
 
-从 v1.1.2 起，应用名、可执行文件和发布压缩包前缀统一为 `ToLAN`。保留应用标识 `app.lanbox.mac`、原钥匙串账号和签名公钥，供旧版原位升级。Swift 源码和测试目录仍使用原路径。首次通过 Sparkle 升级后，磁盘上的外层应用路径可能沿用 `LanBox.app`。
+从 v1.1.2 起，应用名、可执行文件和发布压缩包前缀统一为 `ToLAN`。保留应用标识 `app.lanbox.mac`、原钥匙串账号和签名公钥，供旧版原位升级。Swift 源码和测试分别放在 `Sources/ToLAN` 和 `Tests/ToLANTests`。首次通过 Sparkle 升级后，磁盘上的外层应用路径可能沿用 `LanBox.app`。
 
 从 v1.1.3 起，应用和更新清单都直接使用 `erjin-zhi/tolan`。v1.1.0 至 v1.1.2 内置了旧仓库的更新地址，依赖 [GitHub 的重命名跳转](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)。请勿在同一账号下复用旧仓库名 `lan-box`。每次发布后，分别从新旧仓库的 `releases/latest/download/appcast.xml` 下载更新清单，确认内容与本次签名文件逐字节一致，并检查清单中的安装包地址和签名。
 

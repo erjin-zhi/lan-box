@@ -11,7 +11,6 @@ let package = Package(
         .executableTarget(
             name: "ToLAN",
             dependencies: [.product(name: "Sparkle", package: "Sparkle")],
-            path: "Sources/LanBox",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("Network"),
@@ -24,8 +23,7 @@ let package = Package(
         ),
         .testTarget(
             name: "ToLANTests",
-            dependencies: ["ToLAN"],
-            path: "Tests/LanBoxTests"
+            dependencies: ["ToLAN"]
         ),
     ],
     swiftLanguageModes: [.v5]

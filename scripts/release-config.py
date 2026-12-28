@@ -28,7 +28,7 @@ def build_path():
     cache = run('getconf', 'DARWIN_USER_CACHE_DIR')
     require(cache and Path(cache).is_absolute(), '无法确定本机 SwiftPM 缓存目录')
     repository_id = hashlib.sha256(str(ROOT.resolve()).encode()).hexdigest()[:12]
-    return Path(cache) / f'LanBox-SwiftPM-{repository_id}'
+    return Path(cache) / f'ToLAN-SwiftPM-{repository_id}'
 
 
 def config():
