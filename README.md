@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/erjin-zhi/lan-box/releases/latest"><img src="https://img.shields.io/badge/下载-最新版本-007AFF?style=flat-square" alt="下载最新版本"></a>
+  <a href="https://github.com/erjin-zhi/tolan/releases/latest"><img src="https://img.shields.io/badge/下载-最新版本-007AFF?style=flat-square" alt="下载最新版本"></a>
   <img src="https://img.shields.io/badge/macOS-26%2B-555555?style=flat-square&logo=apple&logoColor=white" alt="macOS 26 或更高版本">
   <img src="https://img.shields.io/badge/Apple_Silicon_%26_Intel-Universal-555555?style=flat-square" alt="Apple Silicon 与 Intel 通用版">
 </p>
@@ -22,7 +22,7 @@
   <a href="#功能">功能</a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="#使用与说明">使用与说明</a> ·
-  <a href="https://github.com/erjin-zhi/lan-box/issues">反馈问题</a>
+  <a href="https://github.com/erjin-zhi/tolan/issues">反馈问题</a>
 </p>
 
 ## 快捷安装
@@ -35,15 +35,15 @@ brew trust --cask erjin-zhi/tap/tolan # Homebrew 7+ 首次需要
 brew install --cask erjin-zhi/tap/tolan
 ```
 
-也可以前往 [GitHub Releases](https://github.com/erjin-zhi/lan-box/releases/latest) 手动下载 `macOS-universal.zip`（支持 Apple Silicon 与 Intel，需 macOS 26+），解压后将 `ToLAN.app` 拖入「应用程序」。
+也可以前往 [GitHub Releases](https://github.com/erjin-zhi/tolan/releases/latest) 手动下载 `macOS-universal.zip`（支持 Apple Silicon 与 Intel，需 macOS 26+），解压后将 `ToLAN.app` 拖入「应用程序」。
 
 <p align="center">
   <img src="docs/images/mac-main.png" width="980" alt="ToLAN Mac 主窗口：左侧为共享地址、二维码和在线设备，右侧为共享文件列表">
 </p>
 
-### 已经安装过 LanBox？
+### 已经安装过 LanBox 或 ToLAN？
 
-从 v1.1.2 起，LanBox 更名为 **投篮 ToLAN**。共享设置、访问码和更新渠道沿用旧版。请选择原来的安装方式升级，避免同时保留两份应用。
+从 v1.1.2 起，LanBox 更名为 **投篮 ToLAN**。v1.1.3 起，应用直接从新仓库检查更新。旧版的更新链接会自动跳转，原有共享设置、访问码和共享目录保持不变。请沿用原来的安装方式升级，避免同时保留两份应用。
 
 - **Homebrew** 用户请先运行以下命令。原配方 `lan-box` 已迁移至 `tolan`。
 
@@ -53,7 +53,7 @@ brew install --cask erjin-zhi/tap/tolan
   brew upgrade --cask --greedy erjin-zhi/tap/tolan
   ```
 
-- **应用内更新** 用户可在 v1.1.0 或 v1.1.1 中点击「检查更新…」。更新后原路径可能仍为 `LanBox.app`，可在「关于 ToLAN」确认版本。
+- **应用内更新** 用户可在 v1.1.0 及以上版本中点击「检查更新…」。更新后原路径可能仍为 `LanBox.app`，可在「关于 ToLAN」确认版本。
 - **手动更新** 请先完成传输、保存临时文件并退出旧版。将旧版应用移出「应用程序」，再放入新版 `ToLAN.app`。无需删除偏好设置或共享目录。
 
 ## 功能
@@ -87,7 +87,7 @@ brew install --cask erjin-zhi/tap/tolan
 
 ## 使用与说明
 
-1. 通过上方 [Homebrew 命令](#快捷安装)一键安装，或前往 **[Releases 下载最新版](https://github.com/erjin-zhi/lan-box/releases/latest)**，下载 `macOS-universal.zip` 解压后将 `ToLAN.app` 拖入「应用程序」。需要 **macOS 26 或更高版本**，同时支持 Apple Silicon 和 Intel。
+1. 通过上方 [Homebrew 命令](#快捷安装)一键安装，或前往 **[Releases 下载最新版](https://github.com/erjin-zhi/tolan/releases/latest)**，下载 `macOS-universal.zip` 解压后将 `ToLAN.app` 拖入「应用程序」。需要 **macOS 26 或更高版本**，同时支持 Apple Silicon 和 Intel。
 2. 打开 ToLAN，允许系统提示的局域网访问与传入连接，把需要共享的文件拖进窗口。
 3. 让另一台设备连接同一网络，扫描二维码或打开拷贝的链接。点击文件可预览或下载，点击「上传到 Mac」可把文件传回来。
 

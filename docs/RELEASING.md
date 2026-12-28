@@ -4,7 +4,9 @@ ToLAN 通过 Sparkle 检查 GitHub 最新正式 Release 的 `appcast.xml`。安�
 
 ## 更名兼容性
 
-从 v1.1.2 起，应用名、可执行文件和发布压缩包前缀统一为 `ToLAN`。保留应用标识 `app.lanbox.mac`、原钥匙串账号、签名公钥与 `erjin-zhi/lan-box` 更新源，供旧版原位升级。Swift 源码和测试目录仍使用原路径。首次通过 Sparkle 升级后，磁盘上的外层应用路径可能沿用 `LanBox.app`。
+从 v1.1.2 起，应用名、可执行文件和发布压缩包前缀统一为 `ToLAN`。保留应用标识 `app.lanbox.mac`、原钥匙串账号和签名公钥，供旧版原位升级。Swift 源码和测试目录仍使用原路径。首次通过 Sparkle 升级后，磁盘上的外层应用路径可能沿用 `LanBox.app`。
+
+从 v1.1.3 起，应用和更新清单都直接使用 `erjin-zhi/tolan`。v1.1.0 至 v1.1.2 内置了旧仓库的更新地址，依赖 [GitHub 的重命名跳转](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)。请勿在同一账号下复用旧仓库名 `lan-box`。每次发布后，分别从新旧仓库的 `releases/latest/download/appcast.xml` 下载更新清单，确认内容与本次签名文件逐字节一致，并检查清单中的安装包地址和签名。
 
 Homebrew 配方为 `erjin-zhi/tap/tolan`。Tap 根目录的 `cask_renames.json` 负责将旧名称 `lan-box` 映射到 `tolan`。
 
@@ -33,7 +35,7 @@ Sparkle 工具位于该目录下的 `artifacts/sparkle/Sparkle/bin/`。`build-ap
    ./scripts/prepare-release.sh /path/to/release-notes.md
    ```
 
-4. 检查 `build/release/<版本>/` 中的安装包、更新说明和 `appcast.xml`。提交后的任何代码变动都需要重新构建。将该提交和对应 `v<版本>` 标签推送到 `erjin-zhi/lan-box`。
+4. 检查 `build/release/<版本>/` 中的安装包、更新说明和 `appcast.xml`。提交后的任何代码变动都需要重新构建。将该提交和对应 `v<版本>` 标签推送到 `erjin-zhi/tolan`。
 5. 运行：
 
    ```sh
@@ -52,4 +54,4 @@ Sparkle 工具位于该目录下的 `artifacts/sparkle/Sparkle/bin/`。`build-ap
 
 应用在系统本地缓存中组装与签名，`build/ToLAN.app` 是指向产物的符号链接，仍可直接用 `open build/ToLAN.app` 启动。发布 ZIP 在系统临时目录中制作并解包验证，再放入项目的 `build/release/`。这样可避免 Documents/iCloud 的 File Provider 给 `.app` 和 `.xpc` 异步添加 FinderInfo，导致签名失败。安装使用时请从 Release ZIP 解压并移入「应用程序」。
 
-1.0.0 没有更新器，用户需手动安装一次 1.1.0。此后可在应用中检查更新，默认每天自动检查；安装与重启由用户确认。需要改变更新源或签名密钥时，先阅读 [Sparkle 发布文档](https://sparkle-project.org/documentation/publishing/) 与 [密钥轮换说明](https://sparkle-project.org/documentation/#rotating-signing-keys)。
+1.0.0 没有更新器，用户需手动安装一次最新版本。此后可在应用中检查更新，默认每天自动检查；安装与重启由用户确认。需要改变更新源或签名密钥时，先阅读 [Sparkle 发布文档](https://sparkle-project.org/documentation/publishing/) 与 [密钥轮换说明](https://sparkle-project.org/documentation/#rotating-signing-keys)。

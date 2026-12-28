@@ -25,8 +25,8 @@ class ReleaseValidationTests(unittest.TestCase):
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
         self.config = {
-            'version': '1.1.2', 'repository': 'example/lan-box',
-            'feedURL': 'https://github.com/example/lan-box/releases/latest/download/appcast.xml',
+            'version': '1.1.3', 'repository': 'example/tolan',
+            'feedURL': 'https://github.com/example/tolan/releases/latest/download/appcast.xml',
             'publicEDKey': base64.b64encode(bytes(32)).decode(),
             'keychainAccount': 'test-only-no-keychain-access',
         }
@@ -45,15 +45,15 @@ class ReleaseValidationTests(unittest.TestCase):
         self.tree = ET.ElementTree(ET.fromstring('<rss><channel><item/></channel></rss>'))
         self.item = self.tree.find('./channel/item')
         ET.SubElement(self.item, release_config.SPARKLE + 'version').text = self.build
-        ET.SubElement(self.item, release_config.SPARKLE + 'shortVersionString').text = '1.1.2'
+        ET.SubElement(self.item, release_config.SPARKLE + 'shortVersionString').text = '1.1.3'
         self.enclosure = ET.SubElement(self.item, 'enclosure', {
-            'url': f'https://github.com/example/lan-box/releases/download/v1.1.2/{self.archive.name}',
+            'url': f'https://github.com/example/tolan/releases/download/v1.1.3/{self.archive.name}',
             'length': str(self.archive.stat().st_size),
             release_config.SPARKLE + 'edSignature': base64.b64encode(bytes(64)).decode(),
         })
         self.save_feed()
         self.metadata = {
-            'version': '1.1.2', 'build': self.build,
+            'version': '1.1.3', 'build': self.build,
             'sourceRevision': 'a' * 40, 'sourceDirty': False,
         }
         self.save_metadata()
@@ -110,12 +110,18 @@ class ReleaseValidationTests(unittest.TestCase):
 
     def test_rebrand_preserves_installed_identity_and_update_channel(self):
         info = release_config.app_info(self.archive)
-        self.assertEqual(self.archive.name, 'ToLAN-1.1.2-macOS-universal.zip')
+        self.assertEqual(self.archive.name, 'ToLAN-1.1.3-macOS-universal.zip')
         for field in ('CFBundleName', 'CFBundleDisplayName', 'CFBundleExecutable'):
             self.assertEqual(info[field], 'ToLAN')
         self.assertEqual(info['CFBundleIdentifier'], 'app.lanbox.mac')
         self.assertEqual(info['SUFeedURL'], self.config['feedURL'])
         self.assertEqual(info['SUPublicEDKey'], self.config['publicEDKey'])
+
+    def test_old_feed_url_is_rejected_for_new_builds(self):
+        self.config['feedURL'] = 'https://github.com/example/lan-box/releases/latest/download/appcast.xml'
+        (self.root / 'Resources/UpdateConfig.json').write_text(json.dumps(self.config))
+        with self.assertRaisesRegex(ValueError, '更新源必须指向当前仓库'):
+            release_config.config()
 
     def test_wrong_download_destination_is_rejected(self):
         self.enclosure.set('url', 'https://example.com/unrelated.zip')
@@ -171,7 +177,7 @@ class ReleaseValidationTests(unittest.TestCase):
             data = (self.directory / name).read_bytes()
             assets.append({'name': name, 'state': 'uploaded', 'size': len(data),
                            'digest': 'sha256:' + hashlib.sha256(data).hexdigest()})
-        release = {'tag_name': 'v1.1.2', 'draft': True, 'assets': assets}
+        release = {'tag_name': 'v1.1.3', 'draft': True, 'assets': assets}
         record = self.directory / 'github-release.json'
         record.write_text(json.dumps(release))
         release_config.validate_uploaded_assets(self.directory)

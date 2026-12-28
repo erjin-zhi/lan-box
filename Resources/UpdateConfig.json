@@ -1,7 +1,7 @@
 {
-  "version": "1.1.2",
-  "repository": "erjin-zhi/lan-box",
-  "feedURL": "https://github.com/erjin-zhi/lan-box/releases/latest/download/appcast.xml",
+  "version": "1.1.3",
+  "repository": "erjin-zhi/tolan",
+  "feedURL": "https://github.com/erjin-zhi/tolan/releases/latest/download/appcast.xml",
   "publicEDKey": "OTsm/tk7z8tkrpW4B0P0JaNmFaZJfITYIayboOhNUd0=",
   "keychainAccount": "app.lanbox.mac.sparkle"
 }
